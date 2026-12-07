@@ -1,0 +1,25 @@
+improved lc 684 a 118 copies 7 p,h,D 15 11 (0, 3, 9, 11, 14) k [326]
+finished (15, 4, 11, (0, 3, 9, 11, 14)) complete vectors 572
+finished (15, 4, 11, (0, 1, 5, 8, 10)) complete vectors 1144
+improved lc 683 a 117 copies 9 p,h,D 13 9 (0, 1, 8, 10) k [324]
+finished (13, 4, 9, (0, 1, 8, 10)) complete vectors 1716
+finished (15, 4, 11, (0, 1, 9, 11)) complete vectors 2288
+finished (13, 4, 9, (0, 3, 8, 10, 12)) complete vectors 2860
+finished (13, 4, 9, (0, 2, 5, 6, 8)) complete vectors 3432
+finished (15, 4, 7, (0, 1, 5, 8, 10)) complete vectors 4004
+finished (15, 4, 7, (0, 1, 7, 8, 12)) complete vectors 4576
+finished (15, 4, 7, (0, 3, 9, 11, 14)) complete vectors 5148
+finished (13, 4, 6, (0, 2, 5, 6, 8)) complete vectors 5720
+finished (11, 4, 5, (0, 3, 5, 7, 10)) complete vectors 6292
+finished (13, 4, 6, (0, 3, 4, 5, 10)) complete vectors 6864
+finished (9, 4, 4, (0, 1, 4, 5)) complete vectors 7436
+finished (11, 4, 5, (0, 1, 4, 7)) complete vectors 8008
+finished (11, 4, 5, (0, 4, 7, 10)) complete vectors 8580
+finished (7, 4, 3, (0, 2, 3, 6)) complete vectors 9152
+finished (11, 4, 8, (0, 3, 5, 7, 10)) complete vectors 9724
+finished (9, 4, 4, (0, 2, 3, 6, 7)) complete vectors 10296
+finished (11, 4, 5, (0, 1, 2, 5, 8)) complete vectors 10868
+finished (11, 4, 5, (0, 2, 6, 9, 10)) complete vectors 11440
+finished (9, 4, 4, (0, 1, 4, 6, 8)) complete vectors 12012
+finished (11, 4, 5, (0, 3, 6, 7, 10)) complete vectors 12584
+exact graph parameter vectors 12584

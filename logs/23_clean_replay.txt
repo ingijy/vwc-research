@@ -1,0 +1,48 @@
+Matched all 79 manifest entries.
+witness_lc: 1366 vertices, 66095 edges, alpha 683, 684 coefficients
+  LC failures [324], strict dips [], local peaks [377], global maxima [377]
+  unimodal True, printed margins at k=324: [496250]
+witness_unimodal: 1390 vertices, 85935 edges, alpha 695, 696 coefficients
+  LC failures [368, 369], strict dips [369], local peaks [367, 370], global maxima [367]
+  unimodal False, printed margins at k=369: [4826561, 16383603]
+Matched 17 numerical values in the manuscript source.
+weak unimodality True
+WITNESS witness_lc vertices 1366 edges 66095 alpha 683
+simple bipartite connected; perfect matching size 683 all 66095 relation edges tested for transitivity
+bicliques 117 size 4 ordinary centres 134 exceptional centres 81
+independent component shapes (lower blocks, upper centres): [((13, 9), 9)] upper-subset cases across components 4608
+matched every coefficient: 684 LC failures [324] strict dips []
+weak unimodality False
+WITNESS witness_unimodal vertices 1390 edges 85935 alpha 695
+simple bipartite connected; perfect matching size 695 all 85935 relation edges tested for transitivity
+bicliques 123 size 4 ordinary centres 169 exceptional centres 34
+independent component shapes (lower blocks, upper centres): [((1, 0), 20), ((4, 1), 16), ((13, 6), 3)] upper-subset cases across components 244
+matched every coefficient: 696 LC failures [368, 369] strict dips [369]
+lc: regenerated specification, vertices, edges and certificate match.
+unimodal: regenerated specification, vertices, edges and certificate match.
+all simple graph classes 2 2 VWC classes 1 labelled VWC 1
+all simple graph classes 4 11 VWC classes 3 labelled VWC 18
+all simple graph classes 6 156 VWC classes 8 labelled VWC 1270
+m 32 indices beyond 9/8 LC criterion [] minimum no-rise quadratic 3
+m 33 indices beyond 9/8 LC criterion [] minimum no-rise quadratic 2
+m 34 indices beyond 9/8 LC criterion [15, 16, 17, 18, 19] minimum no-rise quadratic 0
+m 35 indices beyond 9/8 LC criterion [14, 15, 16, 17, 18, 19, 20, 21] minimum no-rise quadratic 0
+identity and threshold checks passed
+McBee controls 122 4 206 alpha 694 LC failures [351] strict dips []
+McBee controls 125 4 204 alpha 704 LC failures [372, 373, 374] strict dips [374]
+literal subset comparison 8 vertices 8 edges, subsets 256 maximal independent sets 7
+literal subset comparison 12 vertices 16 edges, subsets 4096 maximal independent sets 8
+weak unimodality True
+WITNESS control_12v vertices 12 edges 16 alpha 6
+simple bipartite connected; perfect matching size 6 all 16 relation edges tested for transitivity
+bicliques 2 size 2 ordinary centres 1 exceptional centres 1
+independent component shapes (lower blocks, upper centres): [((1, 0), 1), ((1, 1), 1)] upper-subset cases across components 3
+matched every coefficient: 7 LC failures [] strict dips []
+literal subset comparison 18 vertices 29 edges, subsets 262144 maximal independent sets 17
+weak unimodality True
+WITNESS control_18v vertices 18 edges 29 alpha 9
+simple bipartite connected; perfect matching size 9 all 29 relation edges tested for transitivity
+bicliques 3 size 2 ordinary centres 1 exceptional centres 2
+independent component shapes (lower blocks, upper centres): [((3, 2), 1)] upper-subset cases across components 4
+matched every coefficient: 10 LC failures [] strict dips []
+PASS: both witness claims, all 1380 coefficients and the release controls.

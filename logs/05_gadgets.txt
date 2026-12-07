@@ -1,0 +1,20 @@
+distinct candidate polynomials by number of pairs: [1, 1, 3, 7, 19, 50, 144, 418]
+alpha 689 candidates 22608 hit counts [0, 0]
+alpha 690 candidates 22608 hit counts [0, 0]
+alpha 691 candidates 22608 hit counts [0, 0]
+alpha 692 candidates 22608 hit counts [0, 0]
+alpha 693 candidates 22608 hit counts [0, 0]
+first lc (694, 122, 206, 'E', 'E', 351)
+alpha 694 candidates 22608 hit counts [21, 0]
+alpha 695 candidates 22608 hit counts [56, 0]
+alpha 696 candidates 22608 hit counts [77, 0]
+alpha 697 candidates 22608 hit counts [164, 0]
+alpha 698 candidates 22608 hit counts [270, 0]
+alpha 699 candidates 22608 hit counts [354, 0]
+alpha 700 candidates 22608 hit counts [534, 0]
+alpha 701 candidates 22608 hit counts [793, 0]
+alpha 702 candidates 22608 hit counts [1026, 0]
+alpha 703 candidates 22608 hit counts [1382, 0]
+first valley (704, 125, 204, 'E', 'E', 374)
+alpha 704 candidates 22608 hit counts [1691, 12]
+first successes in window and parameter box {0: (694, 122, 206, 'E', 'E', 351), 1: (704, 125, 204, 'E', 'E', 374)}

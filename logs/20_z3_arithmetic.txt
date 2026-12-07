@@ -1,0 +1,6 @@
+Z3 4.13.3.0
+unsat
+unsat
+unsat
+unsat
+four arithmetic negations are unsatisfiable; scope excludes graph arguments

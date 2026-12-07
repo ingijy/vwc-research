@@ -1,0 +1,9 @@
+alpha 697 design encodings 68500 strict-dip hits 0
+alpha 698 design encodings 68500 strict-dip hits 0
+alpha 699 design encodings 68500 strict-dip hits 0
+alpha 700 design encodings 68500 strict-dip hits 0
+alpha 701 design encodings 68500 strict-dip hits 0
+alpha 702 design encodings 68500 strict-dip hits 0
+alpha 703 design encodings 68500 strict-dip hits 0
+first dip at this alpha (704, 125, 204, 1, 195, 118, 3, 'nested', 374)
+alpha 704 design encodings 68500 strict-dip hits 268

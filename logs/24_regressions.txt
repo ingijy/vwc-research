@@ -1,0 +1,17 @@
+test_construction_spec_and_edges_disagree (test_release.ReleaseTests.test_construction_spec_and_edges_disagree) ... ok
+test_duplicate_manifest_line (test_release.ReleaseTests.test_duplicate_manifest_line) ... ok
+test_incorrect_manuscript_margin (test_release.ReleaseTests.test_incorrect_manuscript_margin) ... ok
+test_missing_manifest (test_release.ReleaseTests.test_missing_manifest) ... ok
+test_missing_or_unlisted_file (test_release.ReleaseTests.test_missing_or_unlisted_file) ... ok
+test_nonunimodal_graph_in_log_concavity_slot (test_release.ReleaseTests.test_nonunimodal_graph_in_log_concavity_slot) ... ok
+test_stale_digest (test_release.ReleaseTests.test_stale_digest) ... ok
+test_stale_summary_and_missing_field (test_release.ReleaseTests.test_stale_summary_and_missing_field) ... ok
+test_unimodal_graph_in_nonunimodal_slot (test_release.ReleaseTests.test_unimodal_graph_in_nonunimodal_slot) ... ok
+test_valid_release (test_release.ReleaseTests.test_valid_release) ... ok
+test_against_definition_at_every_possible_peak (test_release.UnimodalityTests.test_against_definition_at_every_possible_peak) ... ok
+test_strict_and_flat_valleys_have_distinct_meanings (test_release.UnimodalityTests.test_strict_and_flat_valleys_have_distinct_meanings) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 8.878s
+
+OK

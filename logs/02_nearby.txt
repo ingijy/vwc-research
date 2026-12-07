@@ -1,0 +1,5 @@
+first lc (694, {4: 122, 3: 0}, 206, [351])
+first valley (704, {4: 125, 3: 0}, 204, [374])
+first nonunimodal (704, {4: 125, 3: 0}, 204, [374])
+exact parameter tuples 2079
+minima in this search box {'lc': (694, {4: 122, 3: 0}, 206, [351]), 'valley': (704, {4: 125, 3: 0}, 204, [374]), 'nonunimodal': (704, {4: 125, 3: 0}, 204, [374])}

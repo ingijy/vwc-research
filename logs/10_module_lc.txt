@@ -1,0 +1,27 @@
+alpha 679 complete vectors 495 hits [0, 0, 0]
+alpha 680 complete vectors 495 hits [0, 0, 0]
+alpha 681 complete vectors 495 hits [0, 0, 0]
+alpha 682 complete vectors 495 hits [0, 0, 0]
+alpha 683 complete vectors 495 hits [0, 0, 0]
+alpha 684 complete vectors 495 hits [0, 0, 0]
+alpha 685 complete vectors 495 hits [0, 0, 0]
+first at alpha lc (686, 119, 210, 3, 39, [341])
+alpha 686 complete vectors 495 hits [1, 0, 0]
+first at alpha lc (687, 119, 211, 3, 36, [338])
+alpha 687 complete vectors 495 hits [6, 0, 0]
+first at alpha lc (688, 119, 212, 3, 33, [335])
+alpha 688 complete vectors 495 hits [22, 0, 0]
+first at alpha lc (689, 119, 213, 3, 33, [333])
+alpha 689 complete vectors 495 hits [34, 0, 0]
+first at alpha lc (690, 119, 214, 3, 33, [331])
+alpha 690 complete vectors 495 hits [39, 0, 0]
+first at alpha lc (691, 119, 215, 3, 33, [329, 330])
+alpha 691 complete vectors 495 hits [66, 0, 0]
+first at alpha lc (692, 119, 216, 3, 33, [328])
+alpha 692 complete vectors 495 hits [85, 0, 0]
+first at alpha lc (693, 119, 217, 3, 33, [326])
+alpha 693 complete vectors 495 hits [88, 0, 0]
+first at alpha lc (694, 119, 218, 3, 33, [324])
+alpha 694 complete vectors 495 hits [113, 0, 0]
+first at alpha lc (695, 119, 219, 3, 33, [322, 323])
+alpha 695 complete vectors 495 hits [122, 0, 0]

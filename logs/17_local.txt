@@ -1,0 +1,10 @@
+three-centre polynomial signatures 1001
+687 backgrounds 84 exact local modifications 2417 strict dips 0
+688 backgrounds 87 exact local modifications 5285 strict dips 0
+689 backgrounds 228 exact local modifications 14177 strict dips 0
+690 backgrounds 339 exact local modifications 13702 strict dips 0
+691 backgrounds 238 exact local modifications 6507 strict dips 0
+692 backgrounds 118 exact local modifications 4079 strict dips 0
+693 backgrounds 71 exact local modifications 2499 strict dips 0
+694 backgrounds 129 exact local modifications 8482 strict dips 0
+695 backgrounds 301 exact local modifications 17696 strict dips 0

@@ -1,0 +1,12 @@
+lean on PATH: None
+leanchecker on PATH: None
+lake on PATH: None
+elan on PATH: None
+comparator on PATH: None
+z3 on PATH: None
+cvc5 on PATH: None
+coqc on PATH: None
+rocq on PATH: None
+isabelle on PATH: None
+agda on PATH: None
+Python 3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]

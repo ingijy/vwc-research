@@ -1,0 +1,26 @@
+alpha 687 shortlisted 206 dip hits 0
+alpha 688 shortlisted 182 dip hits 0
+alpha 689 shortlisted 501 dip hits 0
+alpha 690 shortlisted 258 dip hits 0
+alpha 691 shortlisted 244 dip hits 0
+alpha 692 shortlisted 229 dip hits 0
+alpha 693 shortlisted 211 dip hits 0
+alpha 694 shortlisted 579 dip hits 0
+alpha 695 shortlisted 300 dip hits 0
+first dip at this alpha (696, 123, 204, 2, 5, 4, 20, 369)
+alpha 696 shortlisted 261 dip hits 1
+first dip at this alpha (697, 123, 205, 3, 26, 4, 0, 370)
+alpha 697 shortlisted 253 dip hits 1
+alpha 698 shortlisted 231 dip hits 0
+first dip at this alpha (699, 124, 203, 3, 3, 5, 3, 370)
+alpha 699 shortlisted 788 dip hits 8
+first dip at this alpha (700, 124, 204, 2, 5, 4, 1, 371)
+alpha 700 shortlisted 566 dip hits 2
+first dip at this alpha (701, 124, 205, 1, 1, 4, 24, 372)
+alpha 701 shortlisted 290 dip hits 4
+first dip at this alpha (702, 124, 206, 3, 19, 4, 6, 372)
+alpha 702 shortlisted 274 dip hits 3
+first dip at this alpha (703, 124, 207, 2, 10, 4, 18, 373)
+alpha 703 shortlisted 261 dip hits 6
+first dip at this alpha (704, 124, 208, 1, 3, 3, 24, 374)
+alpha 704 shortlisted 1641 dip hits 3

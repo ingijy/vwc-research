@@ -1,0 +1,160 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,top=0.78in,bottom=0.79in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,array,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{182D38}
+\definecolor{accent}{HTML}{126958}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={How small can a very well-covered counterexample be?}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{accent} INDEPENDENCE POLYNOMIALS}
+\rhead{\small\color{ink} Public edition 1.0.1 \enspace|\enspace 7 December 2026}
+\rfoot{\small\color{ink}\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\head}[1]{\vspace{3pt}{\Large\bfseries\color{ink}#1}\par\vspace{2pt}}
+\newcommand{\shorthead}[1]{\vspace{2pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\input{witness_values}
+\begin{document}
+{\fontsize{26}{30}\selectfont\bfseries\color{ink} How small can a very well-covered\\ counterexample be?\par}
+\vspace{4pt}
+{\large Coefficient bounds and two connected bipartite constructions\par}
+{\small\color{accent}VWC Research project \enspace|\enspace AI-generated research, independent AI audit\par}\vspace{5pt}
+\textbf{Abstract.} Let $s_k$ count independent sets of size $k$ in a finite simple very well-covered graph, and put $m=\alpha(G)$. The paper proves strict log-concavity for $m\le33$ and unimodality for $m\le35$. The first conclusion follows from a rank-by-rank inequality whose constant is $9/8$. It gives connected bipartite witnesses at $m=\LcM$ and $m=\UniM$. Independent integer computations starting from the two edge lists reproduce all coefficients. The exact minimum in each extremal problem remains open.
+
+\head{1\enspace The extremal question}
+A graph is \emph{very well-covered} if it has no isolated vertices and every inclusion-maximal independent set has size $m=|V(G)|/2$. Its independence polynomial is $I(G;x)=\sum_{k=0}^m s_kx^k$. The coefficients are positive. Log-concavity requires $s_k^2\ge s_{k-1}s_{k+1}$ at every internal index. A unimodal sequence is weakly increasing up to some index and weakly decreasing thereafter.
+
+Let $M_{\mathrm{LC}}$ and $M_{\mathrm U}$ denote the smallest independence numbers of very well-covered graphs violating the respective properties. McBee explicitly asks for the minimum in the full class or in its bipartite subclass [3, Section 3]. The following bounds also apply when the witnesses are required to be connected and bipartite.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Property & Lower bound on $m$ & Witness $m$ & Witness vertices\\ \midrule
+Failure of log-concavity &34&\LcM&\LcN\\
+Failure of unimodality &36&\UniM&\UniN\\\bottomrule
+\end{tabular}
+\end{center}
+Levit and Mandrescu stated the general log-concavity conjecture [1, Conjecture 3.1] and proved unimodality through $m=9$ [1]. Baker's 2026 corona construction refuted both unrestricted properties. McBee then gave connected bipartite examples at $m=694$ and $704$ and certified strict log-concavity through $m=7$ [3,4].
+
+\shorthead{A bound at every rank}
+For $1\le k<m$ we obtain
+\[
+ \frac{s_{k-1}s_{k+1}}{s_k^2}
+ < \frac98\,\frac{k(m-k)}{(k+1)(m-k+1)}. \tag{1}
+\]
+In particular, every internal index within eight positions of either end is strictly log-concave, for arbitrarily large $m$. We make no claim that the universal factor $9/8$ is optimal.
+
+\newpage
+\head{2\enspace Counting one- and two-vertex extensions}
+Fix a perfect matching of $G$. Such a matching exists by the characterization of Favaron [2,5]. Every independent set extends to a maximal independent set, which contains exactly one endpoint of every matching edge. Fix $1\le k<m$, write $q=m-k+1\ge2$, and choose an independent $(k-1)$-set $S$ uniformly. Exactly $q$ matching edges are unoccupied. Each offers one or two vertices which can be added to $S$. Denote the total number by $D$, and put $\mu=\E D$.
+
+Let $C$ be the number of \emph{ordered} pairs of distinct vertices which can both be added to $S$ while keeping it independent. Counting backwards from the larger sets gives
+\[
+ \mu=\frac{k s_k}{s_{k-1}},\qquad
+ \E C=\frac{k(k+1)s_{k+1}}{s_{k-1}}. \tag{2}
+\]
+Among $D(D-1)$ ordered pairs we must discard both orders of each matching edge with two available endpoints. There are $D-q$ such edges. Since $q\le D\le2q$,
+\[
+ C\le D^2-3D+2q\le(q-1)(3D-2q). \tag{3}
+\]
+The slack in the second inequality is $(D-q)(2q-D)$. Taking expectations and using
+$9\mu^2-8q(3\mu-2q)=(3\mu-4q)^2\ge0$ proves the weak version of (1).
+
+\shorthead{Why the inequality is strict}
+Suppose equality holds throughout. Then $\mu=4q/3$, every $S$ has $D=q$ or $2q$, and equality holds in the first inequality of (3) for every $S$. In particular, a set with $D=2q$ exists. For any such set, every vertex of the $q$ unoccupied pairs is available, and vertices in distinct unoccupied pairs have no edge between them.
+
+Move a selected vertex from its pair to a vertex in any unoccupied pair. This preserves independence. Both endpoints of each of the other $q-1$ unoccupied pairs remain available, because the new vertex has no edges to them. The removed vertex is also available, since it was compatible with the new vertex and all retained vertices. The new set thus has $D\ge2q-1>q$. The assumed dichotomy gives $D=2q$ again.
+
+Given any two matching pairs, use at most two such moves to leave both unoccupied. A pair to receive each moved vertex can be chosen outside the two target pairs, since $q\ge2$ and at least one target is still occupied whenever a move is needed. The resulting set has $D=2q$, so there is no edge between the target pairs. Applying this to every pair of pairs shows that $G$ consists solely of its matching. Then $D=2q$ for every $S$, contradicting $\mu=4q/3$. This proves (1), including the boundary cases.
+
+For $m\le33$, $k(m-k)\le\lfloor m^2/4\rfloor\le8(m+1)$. This is equivalent to the right side of (1) being at most one. Strict log-concavity follows.
+
+\newpage
+\head{3\enspace Unimodality and the two witnesses}
+Suppose $s_k\le s_{k-1}$. By (2), $\mu\le k$. Dividing the expectation of (3) by $(k+1)\mu$ yields
+\[
+ \frac{s_{k+1}}{s_k}\le
+ \frac{q-1}{k+1}\left(3-\frac{2q}{\mu}\right)
+ \le\frac{(q-1)(3k-2q)}{k(k+1)}. \tag{4}
+\]
+The last expression is at most one whenever
+$F_m(k)=6k^2-(7m+1)k+2m(m+1)\ge0$. For $m=34$ and $35$ the factorizations are
+\[
+ F_{34}(k)=(k-20)(6k-119),\qquad F_{35}(k)=6(k-20)(k-21).
+\]
+Both are nonnegative at every integer index. A weak drop is consequently followed by another weak drop, through the end of the sequence. Together with (1) for $m\le33$ this proves unimodality through $35$.
+
+\shorthead{Labeled construction}
+Put $c=4$ and $m=ca+b$. The vertices are $X_i=i$ and $Y_i=m+i$ for $0\le i<m$. Partition the first $ca$ indices into $a$ consecutive blocks of size $c$. In each block include all $c^2$ edges from its $X$ vertices to its $Y$ vertices. For the last $b$ indices include the matching edge $X_iY_i$. Call these last $Y_i$ the upper centres. Each ordinary centre sees the $X$ vertices in every lower block. Each exceptional centre sees all $X$ vertices in its specified subset of lower blocks. These and the matching edges above give the entire graph.
+
+A module uses $p$ consecutive lower blocks and some consecutive exceptional centres. Its local sets of neighbours use indices $0,\ldots,p-1$. Repeated modules use disjoint blocks and distinct centres. Assign the modules in the order given, then any unused lower blocks and ordinary centres. An offset design $(p,h,D)$ means that exceptional centre $j$ sees the blocks $\{(j+d)\bmod p:d\in D\}$ for $0\le j<h$.
+
+\textbf{Log-concavity witness.} \LcDesign
+
+\textbf{Unimodality witness.} \UniDesign
+
+\textbf{Verification of the graph hypotheses.} All edges run from $X$ to $Y$ and the given matching is perfect. The set $X$ is independent, so $\alpha=m$. At an upper pair, the private leaf guarantees that every maximal independent set meets the pair. In a lower block, choosing any $X$ excludes all its $Y$ vertices. The $X$ vertices in that block have identical neighbours, so maximality then selects all $c$ of them. With no $X$ chosen in the block, maximality selects all $c$ of its $Y$ vertices. Every maximal independent set therefore has size $m$. An ordinary centre joins all lower blocks. Every exceptional centre has a lower neighbour, and every upper leaf has its centre, proving connectedness.
+
+\newpage
+\head{4\enspace Counting certificates}
+Let $y=1+x$, $t=x/y$, $V=2-y^{-c}$, and $H=1+t$. Divide the contribution of a lower block by $y^c$ and that of an upper matched pair by $y$. A lower block with at least one $X$ selected then has weight $w=1-y^{-c}$. A lower block with no $X$ selected has weight one. A free upper pair has weight $H$ and one with its centre excluded has weight one.
+
+For a module with lower block set $[p]=\{0,\ldots,p-1\}$, let $f(T)$ be the number of exceptional centres in the module whose lower-neighbour set misses $T$. Its normalized polynomial is
+\[
+ Z_j=\sum_{T\subseteq[p]} w^{|T|} H^{f(T)}.
+\]
+Write $r$ for the number of lower blocks outside all modules and $h$ for the total number of exceptional centres. Every independent set either omits all ordinary centres or omits every lower $X$, because an ordinary centre sees every lower $X$. Inclusion--exclusion gives
+\[
+ I(G;x)=y^m\left[V^r\prod_j Z_j+H^b-H^h\right]. \tag{5}
+\]
+The product counts repeated modules separately. The overlap has unrestricted exceptional pairs, all ordinary centres excluded, and all lower $X$ excluded. Both evaluators return integers at every coefficient.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+Witness & Edges & Failing index & Certified sign\\ \midrule
+Log-concavity&\LcEdges&\LcK&$s_{\LcPrev}s_{\LcNext}>s_{\LcK}^2$\\
+Unimodality&\UniEdges&\UniK&$s_{\UniPrev}>s_{\UniK}<s_{\UniNext}$\\\bottomrule
+\end{tabular}
+\end{center}
+The following integers give short, independently checkable margins. The symbols $k$ and $s$ in each line refer to that line's witness.
+\[
+\begin{aligned}
+ \left\lfloor 10^{12}\frac{s_{k-1}s_{k+1}-s_k^2}{s_k^2}\right\rfloor
+    &=\LcFloor &&(k=\LcK),\\
+ \left\lfloor 10^{12}\frac{s_{k-1}-s_k}{s_k}\right\rfloor
+    &=\UniLeft &&(k=\UniK),\\
+ \left\lfloor 10^{12}\frac{s_{k+1}-s_k}{s_k}\right\rfloor
+    &=\UniRight &&(k=\UniK).
+\end{aligned}
+\]
+The second evaluator reads only the labeled vertex list, edge list, and claimed result. It reconstructs the bipartition data, verifies all matching edges and tests the transitivity of $iRj$ defined by $X_iY_j\in E$. It then selects subsets of \emph{upper} centres in each exceptional component. If $j$ of $h'$ centres are selected and they block $t'$ of $p$ bicliques, their contribution is
+\[
+ x^j y^{h'-j+ct'}(2y^c-1)^{p-t'} .
+\]
+If at least one ordinary centre is selected, all lower $X$ are excluded and the upper pairs can be counted directly by the number of ordinary centres used. These two disjoint cases yield the entire polynomial. All \LcCount{} and \UniCount{} coefficients, respectively, agree.
+
+\newpage
+\head{5\enspace Scope, provenance and reproducibility}
+The graph construction modifies the two-layer biclique--matching join from McBee [3]. In the published join every upper centre meets every lower block. Selecting the neighbourhoods of exceptional centres changes the relative counts of independent sets in which ordinary centres are absent. Exact searches of the unmodified family first reproduced $m=694$ and $704$. Single missing rectangles produced $m=693$ for a log-concavity failure. Distributing the exceptions among several lower blocks gave a strict dip at $m=696$. The final parameters are recorded on page 3 and in their machine-readable specifications.
+
+The prior two-layer polynomial, the perfect-matching characterization, and the published examples are credited to their sources. This paper contributes (1), its consequences and two smaller edge-certified constructions. A public-source search on 7 December 2026 located no earlier equivalent bounds or smaller witnesses than those given here. This is a comparison with the sources located. Neither extremal minimum has been determined. The search does not enumerate all very well-covered graphs of intermediate orders. We have not established optimality of $9/8$ or of either construction within its family.
+
+The archive includes the labeled graphs, coefficient vectors, search programs and logs. A third evaluator applies vertex deletion at $x=2^{|V|+1}$. Each coefficient is at most $2^{|V|}$, so the digits of this integer in base $x$ recover the complete polynomial. All three methods agree. The release checker also verifies the reported failure ranks and margins. Z3 checks four arithmetic side conditions. Pages 2 and 3 give the combinatorial proof.
+
+\textbf{AI and review.} The commissioning party reports that AI selected the problem, derived the proof, designed the graphs, wrote and ran the code, and wrote the manuscript. A separate AI audit examined the original archive. ChatGPT/Codex prepared the release checks and this edition. No human mathematical authorship, human peer review or end-to-end formal verification is claimed.
+
+\shorthead{References}
+{\small
+[1] V.\ E.\ Levit and E.\ Mandrescu. \emph{Very well-covered graphs and the unimodality conjecture}.\\
+\src{https://arxiv.org/abs/math/0406623}{arXiv:math/0406623} (2004). See also \src{https://arxiv.org/abs/math/0411239}{arXiv:math/0411239}.
+
+[2] O.\ Favaron. \emph{Very well covered graphs}. Discrete Mathematics 42 (1982), 177--187. \src{https://doi.org/10.1016/0012-365X(82)90215-1}{doi:10.1016/0012-365X(82)90215-1}.
+
+[3] J.\ McBee. \emph{Smaller, Bipartite, and Lean 4-Verified Counterexamples to the Levit--Mandrescu Conjectures for Very Well-Covered Graphs}. 2026 preprint, Section 3 and Theorems 1.1 and 1.4. \src{https://hexagonmath.org/pdf/2611.01250v1}{Hexagon 2611.01250v1}. \src{https://github.com/coracle-us/conjectures/tree/main/results/levit-mandrescu-vwc}{Author's source and data}.
+
+[4] L.\ Baker. July 2026 public announcement of a 4,074-vertex corona, cited as [1] in McBee. \src{https://aiproofwatch.com/problems/very-well-covered-independence-unimodality}{Dated public record}. See also \src{https://mathworld.wolfram.com/IndependencePolynomial.html}{MathWorld's bibliography}.
+
+[5] J.\ P.\ Brennan and S.\ Morey. \emph{Regular edges, matchings and Hilbert series}. Journal of Algebraic Combinatorics 63 (2026), article 10, Theorem 2.3. \src{https://doi.org/10.1007/s10801-025-01495-3}{doi:10.1007/s10801-025-01495-3}.
+}
+\end{document}

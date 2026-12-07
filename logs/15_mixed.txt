@@ -1,0 +1,12 @@
+686 exact candidates 106 strict dips 0
+687 exact candidates 74 strict dips 0
+688 exact candidates 408 strict dips 0
+689 exact candidates 437 strict dips 0
+690 exact candidates 206 strict dips 0
+691 exact candidates 161 strict dips 0
+692 exact candidates 128 strict dips 0
+693 exact candidates 217 strict dips 0
+694 exact candidates 472 strict dips 0
+first strict dip 695 (13, 6, (0, 2, 5, 6, 8), 123, 203, 3, 4, 16, [369])
+695 exact candidates 451 strict dips 4
+total 2660

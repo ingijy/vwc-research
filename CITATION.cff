@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Cite this reproducibility package by its title, version and public release or commit when available. The commissioning party reports fully AI-generated research. The anonymous field carries no claim of human mathematical authorship."
+type: software
+title: "How small can a very well-covered counterexample be? Research code and graph certificates"
+authors:
+  - name: anonymous
+version: "1.0.1"
+abstract: "Code, edge lists, integer coefficients and an editable manuscript on log-concavity and unimodality in very well-covered graphs. Includes exact reproduction of two connected bipartite counterexamples and a written proof of general lower bounds."
+keywords:
+  - very well-covered graphs
+  - independence polynomial
+  - graph theory
+  - log-concavity
+  - unimodality
+  - exact computation

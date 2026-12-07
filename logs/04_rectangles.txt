@@ -1,0 +1,18 @@
+scanned alpha 689 cumulative designs 560
+scanned alpha 690 cumulative designs 1120
+scanned alpha 691 cumulative designs 1680
+scanned alpha 692 cumulative designs 2240
+first lc (693, 4, 122, 205, 115, 1, [353])
+scanned alpha 693 cumulative designs 2800
+scanned alpha 694 cumulative designs 3360
+scanned alpha 695 cumulative designs 3920
+scanned alpha 696 cumulative designs 4480
+scanned alpha 697 cumulative designs 5040
+scanned alpha 698 cumulative designs 5600
+scanned alpha 699 cumulative designs 6160
+scanned alpha 700 cumulative designs 6720
+scanned alpha 701 cumulative designs 7280
+scanned alpha 702 cumulative designs 7840
+scanned alpha 703 cumulative designs 8400
+scanned alpha 704 cumulative designs 8960
+first successful parameters by alpha in this box {'lc': (693, 4, 122, 205, 115, 1, [353])}

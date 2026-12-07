@@ -1,0 +1,12 @@
+weak unimodality True
+WITNESS witness_lc vertices 1366 edges 66095 alpha 683
+simple bipartite connected; perfect matching size 683 all 66095 relation edges tested for transitivity
+bicliques 117 size 4 ordinary centres 134 exceptional centres 81
+independent component shapes (lower blocks, upper centres): [((13, 9), 9)] upper-subset cases across components 4608
+matched every coefficient: 684 LC failures [324] strict dips []
+weak unimodality False
+WITNESS witness_unimodal vertices 1390 edges 85935 alpha 695
+simple bipartite connected; perfect matching size 695 all 85935 relation edges tested for transitivity
+bicliques 123 size 4 ordinary centres 169 exceptional centres 34
+independent component shapes (lower blocks, upper centres): [((1, 0), 20), ((4, 1), 16), ((13, 6), 3)] upper-subset cases across components 244
+matched every coefficient: 696 LC failures [368, 369] strict dips [369]

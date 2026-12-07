@@ -1,0 +1,17 @@
+McBee controls 122 4 206 alpha 694 LC failures [351] strict dips []
+McBee controls 125 4 204 alpha 704 LC failures [372, 373, 374] strict dips [374]
+literal subset comparison 8 vertices 8 edges, subsets 256 maximal independent sets 7
+literal subset comparison 12 vertices 16 edges, subsets 4096 maximal independent sets 8
+weak unimodality True
+WITNESS control_12v vertices 12 edges 16 alpha 6
+simple bipartite connected; perfect matching size 6 all 16 relation edges tested for transitivity
+bicliques 2 size 2 ordinary centres 1 exceptional centres 1
+independent component shapes (lower blocks, upper centres): [((1, 0), 1), ((1, 1), 1)] upper-subset cases across components 3
+matched every coefficient: 7 LC failures [] strict dips []
+literal subset comparison 18 vertices 29 edges, subsets 262144 maximal independent sets 17
+weak unimodality True
+WITNESS control_18v vertices 18 edges 29 alpha 9
+simple bipartite connected; perfect matching size 9 all 29 relation edges tested for transitivity
+bicliques 3 size 2 ordinary centres 1 exceptional centres 2
+independent component shapes (lower blocks, upper centres): [((3, 2), 1)] upper-subset cases across components 4
+matched every coefficient: 10 LC failures [] strict dips []

@@ -1,0 +1,26 @@
+unit tilt (heuristic only)
+alpha_est=699.232 block=(4,) fugacity=1 b/a=1.63121
+alpha_est=750.757 block=(5,) fugacity=1 b/a=1.67067
+alpha_est=769.813 block=(3,) fugacity=1 b/a=1.55034
+alpha_est=863.340 block=(6,) fugacity=1 b/a=1.69017
+alpha_est=875.255 block=(3, 3) fugacity=1 b/a=2.49491
+alpha_est=883.439 block=(3, 4) fugacity=1 b/a=2.55034
+alpha_est=896.208 block=(4, 4) fugacity=1 b/a=2.60455
+alpha_est=951.811 block=(2, 4) fugacity=1 b/a=2.43822
+alpha_est=952.257 block=(3, 5) fugacity=1 b/a=2.57759
+alpha_est=961.901 block=(4, 5) fugacity=1 b/a=2.63121
+alpha_est=969.952 block=(2, 3) fugacity=1 b/a=2.38018
+alpha_est=1012.289 block=(3, 3, 3) fugacity=1 b/a=3.17624
+variable tilt (heuristic only)
+alpha_est=696.528 block=(4,) fugacity=0.9375 b/a=1.66480
+alpha_est=703.504 block=(5,) fugacity=0.6875 b/a=1.91931
+alpha_est=731.354 block=(6,) fugacity=0.5625 b/a=2.14054
+alpha_est=746.103 block=(3,) fugacity=1.3125 b/a=1.45014
+alpha_est=769.702 block=(7,) fugacity=0.5 b/a=2.30618
+alpha_est=856.138 block=(4, 4) fugacity=0.6875 b/a=2.96365
+alpha_est=867.972 block=(3, 4) fugacity=0.8125 b/a=2.72087
+alpha_est=875.255 block=(3, 3) fugacity=1 b/a=2.49491
+alpha_est=875.673 block=(4, 5) fugacity=0.625 b/a=3.12900
+alpha_est=886.961 block=(5, 5) fugacity=0.5625 b/a=3.33135
+alpha_est=894.639 block=(3, 5) fugacity=0.6875 b/a=2.92671
+alpha_est=913.149 block=(4, 6) fugacity=0.5625 b/a=3.30586

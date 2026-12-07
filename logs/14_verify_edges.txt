@@ -1,0 +1,10 @@
+WITNESS witness_lc vertices 1366 edges 66095 alpha 683
+simple bipartite connected; perfect matching size 683 all 66095 relation edges tested for transitivity
+bicliques 117 size 4 ordinary centres 134 exceptional centres 81
+independent component shapes (lower blocks, upper centres): [((13, 9), 9)] upper-subset cases across components 4608
+matched every coefficient: 684 LC failures [324] strict dips []
+WITNESS witness_unimodal vertices 1392 edges 90600 alpha 696
+simple bipartite connected; perfect matching size 696 all 90600 relation edges tested for transitivity
+bicliques 123 size 4 ordinary centres 179 exceptional centres 25
+independent component shapes (lower blocks, upper centres): [((1, 0), 33), ((2, 1), 5), ((4, 1), 20)] upper-subset cases across components 83
+matched every coefficient: 697 LC failures [369] strict dips [369]

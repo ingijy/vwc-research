@@ -1,0 +1,8 @@
+all simple graph classes 2 2 VWC classes 1 labelled VWC 1
+all simple graph classes 4 11 VWC classes 3 labelled VWC 18
+all simple graph classes 6 156 VWC classes 8 labelled VWC 1270
+m 32 indices beyond 9/8 LC criterion [] minimum no-rise quadratic 3
+m 33 indices beyond 9/8 LC criterion [] minimum no-rise quadratic 2
+m 34 indices beyond 9/8 LC criterion [15, 16, 17, 18, 19] minimum no-rise quadratic 0
+m 35 indices beyond 9/8 LC criterion [14, 15, 16, 17, 18, 19, 20, 21] minimum no-rise quadratic 0
+identity and threshold checks passed
