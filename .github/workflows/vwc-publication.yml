@@ -1,0 +1,133 @@
+name: Publish verified VWC Research 1.0.1
+on:
+  push:
+    branches: [vwc-release-build-1-0-1]
+permissions:
+  contents: write
+concurrency: vwc-research-1-0-1
+jobs:
+  verify-and-publish:
+    if: github.repository == 'ingijy/vwc-research'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recount, publish the exact tree and verify release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 022
+          assets="$RUNNER_TEMP/vwc-assets"
+          mkdir -p "$assets" "$RUNNER_TEMP/recount"
+          zipname=VWC_Public_1.0.1.zip
+          pdfname=VWC_Paper_1.0.1.pdf
+          project="$RUNNER_TEMP/recount/research_vwc"
+          export GH_PROMPT_DISABLED=1
+          
+          # Read the bytes of the audited distribution from this repository's Git object store.
+          for part in c80296ebd3fb4d32620ddca36c62099b8439fde2 fc71572cc358378250998b3edb399f4153a2b9db 06f6e7c4987a60ffc2a9984f9bf1c3c449e677fe 52802ca62ae3773953544da0d2a6b3459f03820c 44ea445a3710ef4f520de6c9cd6a93e7a3005120 05fe84e5a1e68789c56c88f9c6c2ac340b182d07 5fdb0939a25a9e60046638d420f4a84ff9552347 b8f165f1f245c5760dffdfd14293e5107e19ec7c 337b89526a91ccd7eff1c73fda43e9cc62408b10 8659911ff85e096db653a7b930a16e389964c5aa 784d9175b196707997e7de7b42a1effb2596ddc4 483c38a79843037a887c76362a9da0e2c813b6f5 9b034249474aa1c68708954d5136eaad7a60ffb5 13c5337b98a3e935fb5c6958fe92c75a0e836a1b 67784c3d6d6958cfb1e9caeb7bb0cb6c35e22efc f2e2c0e134a667b21c7acf9ba03caa2dfbd25e7d 8e58d0448aa8b529642528f40fc2c64fc2d6044f 8b906bf4e34095c97522af7e56eae9d7e98de638 c54425430f771468ca7aabaddf16e45731a645db 5fdcb59815c945429a0915622b80fcd3124d5044; do
+            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$part" --jq '.content' | base64 --decode >> "$assets/$zipname"
+          done
+          printf '%s  %s\n' 'b063f9f5f5abd8e14a4b3800a3fe38a82422dec9cafa6075c6618366ccae333e' "$assets/$zipname" | sha256sum --check -
+          python3 - "$assets/$zipname" "$RUNNER_TEMP/recount" <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import sys
+          
+          archive, workdir = sys.argv[1:]
+          with ZipFile(archive) as z:
+              members = [PurePosixPath(name) for name in z.namelist()]
+              assert len(members) == len(set(members)) == 96
+              assert all(p.parts[0] == 'research_vwc' and '..' not in p.parts for p in members)
+              assert z.testzip() is None
+              z.extractall(workdir)
+          PY
+          cd "$project"
+          python3 -B verify.py
+          python3 -B -m unittest discover -s tests -v
+          cp report/vwc_research_report.pdf "$assets/$pdfname"
+          printf '%s  %s\n' '4c977874fcd85c0b76cbd40340268d048b4bdd01bb7e1311a500622606b05a2d' "$assets/$pdfname" | sha256sum --check -
+          (cd "$assets" && sha256sum "$pdfname" "$zipname" > SHA256SUMS)
+          
+          # Publish a clean research tree. The one-time release tool lives on its own branch.
+          git init -q --initial-branch=main
+          git config user.name 'VWC packaging automation'
+          git config user.email ''
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git fetch --quiet --no-tags origin refs/heads/main
+          current=$(git rev-parse FETCH_HEAD)
+          git add --force --all
+          payload=$(git write-tree)
+          test "$payload" = 'cca137829a4192e36ef79f1c5ea868033ba2e323'
+          if test "$current" = '1bddc49b343b03cd822b8b50edb2a0988c381e43'; then
+            release_commit=$(git commit-tree "$payload" -p "$current" -m 'Publish verified VWC Research 1.0.1')
+            git update-ref refs/heads/main "$release_commit"
+            git tag v1.0.1 "$release_commit"
+            git push --atomic origin refs/heads/main refs/tags/v1.0.1
+          else
+            test "$(git rev-parse "$current^{tree}")" = "$payload"
+            test "$(git ls-remote --refs origin refs/tags/v1.0.1 | cut -f1)" = "$current"
+            release_commit="$current"
+          fi
+          printf 'Verified release commit %s and tree %s\n' "$release_commit" "$payload"
+          cat > "$RUNNER_TEMP/vwc-notes.md" <<'NOTES'
+          # VWC Research 1.0.1 — bounds and exact graph certificates
+          
+          For every very well-covered graph, the paper proves strict log-concavity of the independence polynomial through independence number 33 and unimodality through 35. It gives two connected bipartite graphs on 1,366 and 1,390 vertices. The corresponding published benchmarks in McBee’s Table 1 are 1,388 and 1,408. Baker had previously disproved the unrestricted conjectures. Both minimum orders remain open.
+          
+          The tagged source contains `report/vwc_research_report.pdf`, editable LaTeX, two edge lists, all coefficients, discovery code and logs, an independent AI audit and the standalone recount. On Python 3.10 or later, run `python3 -B verify.py` from the extracted directory. For reproducibility, use the attached research ZIP or an extracted clone. The verification and tests are described in `README.md`.
+          
+          AI performed all mathematical and experimental stages and wrote the manuscript. The general result has a written proof. The witnesses have exact integer checks. No independent human peer review or full Lean formalization is documented. Please include the version, rank and evidence with any comparison or correction.
+          NOTES
+          # Upload to a draft and verify each downloaded asset before making it public.
+          release_api="repos/$GITHUB_REPOSITORY/releases"
+          find_release() {
+            gh api "$release_api" --jq '.[] | select(.tag_name == "v1.0.1") | .id'
+          }
+          release_id=$(find_release)
+          if test -z "$release_id"; then
+            gh release create v1.0.1 --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title 'VWC Research 1.0.1' --notes-file "$RUNNER_TEMP/vwc-notes.md"
+            release_id=$(find_release)
+          fi
+          test -n "$release_id"
+          record="$RUNNER_TEMP/vwc-release.json"
+          for name in "$pdfname" "$zipname" SHA256SUMS; do
+            gh api "$release_api/$release_id" > "$record"
+            if ! jq -e --arg name "$name" '.assets | any(.name == $name)' "$record" >/dev/null; then
+              gh release upload v1.0.1 "$assets/$name" --repo "$GITHUB_REPOSITORY"
+            fi
+          done
+          gh api "$release_api/$release_id" > "$record"
+          mkdir -p "$RUNNER_TEMP/asset-readback"
+          python3 - "$record" "$assets" "$RUNNER_TEMP/asset-readback" <<'RELEASE_CHECK'
+          from pathlib import Path
+          from hashlib import sha256
+          import json
+          import os
+          import subprocess
+          import sys
+          
+          record = json.loads(Path(sys.argv[1]).read_bytes())
+          files = {p.name: p for p in Path(sys.argv[2]).iterdir()}
+          assert record['tag_name'] == 'v1.0.1'
+          assert len(record['assets']) == len(files)
+          assert {asset['name'] for asset in record['assets']} == set(files)
+          for asset in record['assets']:
+              expected = files[asset['name']]
+              assert asset['state'] == 'uploaded' and asset['size'] == expected.stat().st_size
+              endpoint = f"repos/{os.environ['GITHUB_REPOSITORY']}/releases/assets/{asset['id']}"
+              received = Path(sys.argv[3]) / expected.name
+              with received.open('wb') as file:
+                  subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream', endpoint], stdout=file, check=True)
+              digest = 'sha256:' + sha256(expected.read_bytes()).hexdigest()
+              assert received.read_bytes() == expected.read_bytes()
+              if asset.get('digest'):
+                  assert asset['digest'] == digest
+              print('Verified downloaded asset', expected.name, digest)
+          RELEASE_CHECK
+          if test "$(jq -r .draft "$record")" = true; then
+            gh api --method PATCH "$release_api/$release_id" -F draft=false -f make_latest=true >/dev/null
+          fi
+          gh api "$release_api/$release_id" --jq '{url:.html_url, tag:.tag_name, draft:.draft, published:.published_at, immutable:.immutable}'
