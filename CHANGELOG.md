@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 · 14 December 2026 (Singapore)
+
+- Raised the bounds on the smallest possible orders from 68 to 72 for failure of log-concavity and from 72 to 76 for failure of unimodality. The [addendum](report/lower_bounds.pdf) and [Chinese proof](report/lower_bounds_zh.md) explain the exchange estimate and the three exceptional ranks.
+- Added 57 Lean 4.19.0 modules deriving the results from the VWC definition, a separate statement audit and a clean build driver. Use `python3 -B verify.py --lean` to run the full verification.
+- Added exact checks of the new arithmetic, 2,846 labeled fixed-matching examples without a single-edge component and six new regression tests. The full suite now has 18 tests. A [read-only workflow](.github/workflows/verify.yml) replays the checks on pushes and pull requests to main.
+- Documented [AI Proof Watch’s recount](audit/EXTERNAL.md) of all 1,380 coefficients in the two earlier examples. The two witness directories, old paper, original TeX and historical logs retain their previous bytes. The new theorem has a project-run Lean check. Independent human peer review remains outstanding.
+
 ## 1.0.1 · public edition prepared 7 December 2026
 
 - Added a publication manuscript with AI disclosure on pages 1 and 5, editable sources, a dated priority comparison, citation metadata, independent audit materials, replication instructions and open research questions.

@@ -4,8 +4,10 @@ type: software
 title: "How small can a very well-covered counterexample be? Research code and graph certificates"
 authors:
   - name: anonymous
-version: "1.0.1"
-abstract: "Code, edge lists, integer coefficients and an editable manuscript on log-concavity and unimodality in very well-covered graphs. Includes exact reproduction of two connected bipartite counterexamples and a written proof of general lower bounds."
+version: "1.1.0"
+url: "https://github.com/ingijy/vwc-research/releases/tag/v1.1.0"
+repository-code: "https://github.com/ingijy/vwc-research"
+abstract: "Code, edge lists, integer coefficients and an editable manuscript on log-concavity and unimodality in very well-covered graphs. Includes exact reproduction of two connected bipartite counterexamples and a Lean 4 proof of the 72 and 76 vertex lower bounds."
 keywords:
   - very well-covered graphs
   - independence polynomial
@@ -13,3 +15,4 @@ keywords:
   - log-concavity
   - unimodality
   - exact computation
+  - Lean 4

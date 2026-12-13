@@ -1,41 +1,49 @@
 # How small can a very well-covered counterexample be?
 
-**VWC Research · public edition 1.0.1 · prepared 7 December 2026**
+**VWC Research 1.1.0** · [Proof in English](report/lower_bounds.pdf) · [中文说明](START_HERE_zh.md) · [Lean proof](lean/README.md) · [Reproduce the results](REPRODUCING.md) · [Third-party check](audit/EXTERNAL.md)
 
-A very well-covered graph has no isolated vertices and every inclusion-maximal independent set has exactly half the vertices. Write its order as `2m` and let `s[k]` count the independent sets of size `k`. Baker had already disproved the general conjectures in 2026. This project asks how small a counterexample can be. It supplies a uniform theorem for the full class and two smaller connected bipartite examples. Both exact minima are open. [English paper](report/vwc_research_report.pdf) · [LaTeX source](report/research_report.tex) · [中文说明](START_HERE_zh.md)
+In a very well-covered (VWC) graph there are no isolated vertices and every inclusion-maximal independent set contains half the vertices. Let $s_k$ count independent sets of size $k$. How many vertices does it take for this sequence to lose log-concavity or unimodality?
 
-| Property violated | Proven order range for the smallest counterexample | Explicit witness | Comparison with McBee, Table 1 |
-|---|---:|---|---|
-| Log-concavity, `s[k]² ≥ s[k−1]s[k+1]` | 68–1,366 | 1,366 vertices, 66,095 edges. Fails only at 324. Still unimodal, unique peak 377. | 1,388 → 1,366, a reduction of 22 vertices |
-| Unimodality, with ties allowed | 72–1,390 | 1,390 vertices, 85,935 edges. `s[368] > s[369] < s[370]`. Peaks 367 and 370, global peak 367. Log-concavity fails at 368 and 369. | 1,408 → 1,390, a reduction of 18 vertices |
+| Property that fails | Smallest possible order, bounded by this work | What Lean proves for every VWC graph | Explicit example from v1.0.1 |
+|---|---|---|---|
+| Log-concavity | **72 to 1,366** | Strict log-concavity through 70 vertices | [1,366 vertices](data/witness_lc/edges.tsv), failure only at rank 324 |
+| Unimodality | **76 to 1,390** | Unimodality through 74 vertices, allowing ties | [1,390 vertices](data/witness_unimodal/edges.tsv), strict valley at rank 369 |
 
-For every internal rank `1 ≤ k < m`, the paper proves the strict inequality
+Both minima remain open. Every VWC graph has even order, so 72 and 76 are the first orders left open by the respective guarantees. The lower bounds apply even to disconnected and nonbipartite graphs. Both explicit examples are connected and bipartite.
 
-$$\frac{s_{k-1}s_{k+1}}{s_k^2}<\frac98\frac{k(m-k)}{(k+1)(m-k+1)}.$$
+## What changed in 1.1.0
 
-Counting ordered one- and two-vertex extensions along a perfect matching gives the bound. The equality argument uses exchanges between matching pairs. All graphs in the class are strictly log-concave through `m = 33` and unimodal through `m = 35`, including disconnected and non-bipartite graphs. Paper pp. 2–3 give the proof. The first and last eight internal ranks are strictly log-concave for every order. [Prior work and novelty](NOVELTY.md)
+The [previous paper](report/vwc_research_report.pdf) gave lower bounds of 68 and 72 vertices. The [new proof](report/lower_bounds.pdf) counts how exchanging one selected vertex changes the available extensions of an independent set. At three ranks the basic estimate falls short. Splitting the graph according to how many leaf neighbors a contracted matching pair has closes those cases. The [editable source](report/lower_bounds.tex) and [Chinese proof](report/lower_bounds_zh.md) give the details.
 
-## Verify in a clean extraction or clone
+[`VWCConvolutionHall.lean`](lean/VWCConvolutionHall.lean) derives a perfect matching from the [VWC definition](lean/VWCClassification.lean) and proves the general bounds. [`Audit.lean`](lean/Audit.lean) writes out the graph hypotheses, the coefficient filter and the two failures in one theorem. This lets a reader inspect exactly what the checker proves.
 
-Python ≥3.10, standard library, no network, package installation or GPU. Run from this directory. Tested on CPython 3.12.16.
+[AI Proof Watch](https://aiproofwatch.com/updates/how-small-can-a-very-well-covered-counterexample-be-coefficient-bounds-9a8d1551) reports reproducing all 1,380 coefficients from the two v1.0.1 edge lists. Its assessment covers those examples. The new lower bounds and Lean proof are project checks, outside the scope of that assessment. [Evidence and exact file hashes](audit/EXTERNAL.md)
+
+## Reproduce the results
+
+From a clean checkout or extracted release, use Python 3.10+ and [Lean 4.19.0](https://github.com/leanprover/lean4/releases/tag/v4.19.0). The proof uses only Lean's standard library. Once installed, both checks run offline.
 
 ```sh
-python3 -B verify.py
+python3 -B verify.py --lean
 python3 -B -m unittest discover -s tests -v
 ```
 
-On Windows replace `python3` with `py -3`. The first command checks the complete manifest, the roles and properties of the two graphs, all 1,380 coefficients, 17 printed values, the generation of the two graphs and small-graph controls. Its final line reads `PASS: both witness claims, all 1380 coefficients and the release controls.` The second runs 12 regression tests. For an independent computation from the **release asset ZIP** without unpacking it, an extracted copy of the verifier can also run `python3 -B vwc_recount.py ../VWC_Public_1.0.1.zip`. The platform-generated source ZIP may use a different top directory. Extract that ZIP and run the first command. The archive verifier expects `research_vwc/`.
+The first command verifies the file manifest, rebuilds and recounts both graphs, checks the arithmetic, compiles 57 Lean modules in a fresh directory and checks four theorem statements with `--trust=0`. It ends with `AUDIT_OK`. The second runs 18 regression tests. [Lean build log](logs/27_lean.txt) · [Arithmetic log](logs/26_bounds.txt)
 
-| What to inspect | Files and interpretation |
+For Python checks alone, run `python3 -B verify.py`. For just the general proof, run `python3 -B lean/build.py`. The [reproduction guide](REPRODUCING.md) includes the archive command and toolchain setup.
+
+## Inspect the evidence
+
+| Evidence | Where to start |
 |---|---|
-| Labeled graphs | [Log-concavity edge list](data/witness_lc/edges.tsv) · [Unimodality edge list](data/witness_unimodal/edges.tsv). Simple undirected edges, one tab-separated pair per line, **no header**, zero-based vertices. Each directory also contains `vertices.txt`, `specification.json` and `certificate.json`. |
-| Integer evidence | [LC certificate](data/witness_lc/certificate.json) · [Unimodality certificate](data/witness_unimodal/certificate.json). Decimal integer coefficients in ascending degree, indexed starting at zero. Use arbitrary-precision software. Relative margins printed in the paper are integer floors after scaling by 10¹². |
-| Distinct counts | [Lower-block construction](src/construction.py) · [Upper-centre enumeration from edges](src/verify_edges.py) · [Vertex deletion from edges](vwc_recount.py). The last evaluator recovers all coefficients as the base-`2^(n+1)` digits of an exact integer. It imports none of the construction or search code. |
-| Experiment coverage | [Run ledger and negative results](notes/experiments.md) · [Commands and environment](REPRODUCING.md) · [Historical stdout](logs/). Five scans computed 34,698 full coefficient vectors. Shortlists and index windows are labeled. |
-| Review and history | [Independent AI audit, English guide](audit/README.md) · [Original audit in Chinese](audit/independent_ai_review_zh.md) · [Changes](CHANGELOG.md) · [AI contribution record](AI_CONTRIBUTIONS.md). |
+| Log-concavity | The [certificate](data/witness_lc/certificate.json) for the 66,095-edge graph has 684 coefficients. They are still unimodal with a unique maximum at 377. |
+| Unimodality | The [certificate](data/witness_unimodal/certificate.json) for the 85,935-edge graph has 696 coefficients. The sequence falls from rank 368 to 369 and rises at 370. |
+| Three counting methods | [Lower blocks](src/construction.py), [upper centers](src/verify_edges.py) and [vertex deletion](vwc_recount.py). The last two start from edge lists. |
+| General proof | [Statement and module guide](lean/README.md), [three critical ranks](lean/VWCArithmetic.lean) and [independent Python arithmetic](src/check_vwc_bounds.py). |
+| Research history | [Search ledger](notes/experiments.md), [earlier work](NOVELTY.md), [original AI audit](audit/README.md), [changelog](CHANGELOG.md) and [open questions](OPEN_PROBLEMS.md). |
 
 ## Citation and feedback
 
-Cite by title, version and the exact public release identifier or commit used. The [citation file](CITATION.cff) describes the reproducibility package. The project label identifies the artifact. The commissioning party reports that AI performed all research stages. No human mathematical authorship or independent human peer review is documented. The proof is written mathematics; the certificate checks are executable. [Reuse terms](RIGHTS.md) · [Open problems](OPEN_PROBLEMS.md)
+VWC Research is a project name. AI performed the mathematical research, formalization, programming and writing. No independent human peer review is documented. [AI contributions](AI_CONTRIBUTIONS.md) · [Citation metadata](CITATION.cff) · [Reuse terms](RIGHTS.md)
 
-A proof objection is easiest to check when it identifies the displayed equation and graph hypotheses. For a numerical discrepancy include the role of the graph, the coefficient index, your independent computation, Python version and release hash. Public issue reports can refer to these identifiers without personal details.
+For a correction, please include the version, graph hypotheses and equation or theorem name. For a numerical discrepancy, include the graph, coefficient index, observed integer and command that reproduced it.

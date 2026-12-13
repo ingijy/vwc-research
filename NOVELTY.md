@@ -1,5 +1,15 @@
 # Contribution and priority assessment
 
+## What 1.1.0 establishes
+
+Relative to [1.0.1](https://github.com/ingijy/vwc-research/releases/tag/v1.0.1), the general guarantee for strict log-concavity rises from 33 to 35 matching pairs. The unimodality guarantee rises from 35 to 37 pairs. Even order turns these into lower bounds of 72 and 76 vertices. The [new argument](report/lower_bounds.pdf) and the [Lean proof](lean/README.md) cover all VWC graphs. The witness orders and graph files are unchanged. [AI Proof Watch’s reproduction](audit/EXTERNAL.md) concerns the examples.
+
+The comparison here is with our previous edition. No claim of worldwide priority, a new smallest example or optimality is made. See [the original question and its history](https://aiproofwatch.com/problems/very-well-covered-independence-unimodality).
+
+## Historical assessment for 1.0.1
+
+The following search record and verification status describe the first public edition. Its two lower bounds are superseded by 1.1.0.
+
 Search cut-off 7 December 2026, Singapore. The comparison concerns finite simple very well-covered graphs without isolated vertices, `m = α(G) = |V|/2`. A new public timestamp, if obtained, dates that deposited version. It does not retrospectively establish a discovery date or worldwide priority.
 
 | Result | Evidence | Earlier comparison and scope |
@@ -14,7 +24,7 @@ Baker announced the original 4,074-vertex corona in July 2026, with a strict val
 
 **Status.** The paper contains mathematical proofs of the three general assertions above. An independent AI read the arguments. Three exact computations agree on both explicit counterexamples. The public sources examined yielded no earlier full-class result subsuming the claimed thresholds or reported smaller examples for the corresponding properties. These statements describe the search coverage. Human peer review and a graph-level proof-assistant check are outstanding. The smallest possible orders lie in `[68, 1366]` and `[72, 1390]`, respectively. Since the order is `2m`, only even orders in these intervals are possible.
 
-## Search record
+### Search record for 1.0.1
 
 | Where and what was checked | Finding relevant to priority |
 |---|---|

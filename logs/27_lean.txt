@@ -1,0 +1,321 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+
+=== VWCCharge.lean ===
+'VWCCharge.weighted' depends on axioms: [propext, Quot.sound]
+
+=== VWCExtension.lean ===
+'VWCExtension.corrected_bound' depends on axioms: [propext, Quot.sound]
+
+=== VWCBridge.lean ===
+'VWCBridge.correct_of_cardinality' depends on axioms: [propext, Quot.sound]
+
+=== VWCInverse.lean ===
+'VWCInverse.recover_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCInverse.inverse_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCDoubleCount.lean ===
+'VWCDoubleCount.double_count' depends on axioms: [propext, Quot.sound]
+'VWCDoubleCount.aggregate' depends on axioms: [propext, Quot.sound]
+'VWCDoubleCount.Step.same_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCDoubleCount.column_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCDoubleCount.aggregate_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCBudgetGeometry.lean ===
+'VWCBudgetGeometry.bad_good_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCForward.lean ===
+'VWCForward.selected_endpoint' does not depend on any axioms
+'VWCForward.forward_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCForward.choice_injective' depends on axioms: [propext]
+'VWCForward.mem_conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCForward.targets_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCForward.forward_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCIntegrated.lean ===
+'VWCIntegrated.generated_target_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCIntegrated.corrected_of_enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCIntegrated.corrected_of_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCGraphEnum.lean ===
+'VWCGraph.rank_nodup' depends on axioms: [propext, Quot.sound]
+'VWCGraph.rank_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraph.rank_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraph.avail_spec' depends on axioms: [propext]
+
+=== VWCGraphTags.lean ===
+'VWCGraph.pool_nodup' depends on axioms: [propext, Quot.sound]
+'VWCGraph.output_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraph.row_outputs_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraph.output_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraph.audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCGraphAssembly.lean ===
+'VWCGraph.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraph.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCMatchingBasics.lean ===
+'VWCMatchingBasics.unoccupied_pair_offers_vertex' does not depend on any axioms
+'VWCMatchingBasics.no_common_neighbor' does not depend on any axioms
+'VWCMatchingBasics.opposite_neighbors_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCMaximal.lean ===
+'VWCMaximal.maximal_to_pair_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCRankCount.lean ===
+'VWCRankCount.total_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCRankCount.total_two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCRankCount.total_available' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCEdgeCount.lean ===
+'VWCEdgeCount.matching_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCPairStats.lean ===
+'VWCPairStats.available_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCGraphSaturation.lean ===
+'VWCGraph.empty_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraph.double_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraph.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraph.bad_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCEdgeList.lean ===
+'VWCEdgeList.length' depends on axioms: [propext]
+'VWCEdgeList.nodup' depends on axioms: [propext, Quot.sound]
+'VWCEdgeList.cover' depends on axioms: [propext, Quot.sound]
+'VWCEdgeList.no_reverse' depends on axioms: [propext, Quot.sound]
+
+=== VWCGraphCounts.lean ===
+'VWCGraphCounts.match_edges_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphCounts.ordered_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCGraphGeometry.lean ===
+'VWCGraph.all_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraph.geometric_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraph.graph_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCGraphSetup.lean ===
+'VWCGraphSetup.exists_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCStructuralB.lean ===
+'VWCStructuralB.replace_D' depends on axioms: [propext, Quot.sound]
+'VWCStructuralB.patterns_nodup' depends on axioms: [propext, Quot.sound]
+'VWCStructuralB.patterns_at_sizes' does not depend on any axioms
+'VWCStructuralB.fiber_eight' depends on axioms: [propext, Quot.sound]
+'VWCStructuralB.center_bound' depends on axioms: [propext, Quot.sound]
+'VWCStructuralB.inverse_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCStructuralB.forward_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCStructuralB.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCStructuralB.caseB' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCGraphFan.lean ===
+'VWCGraphFan.leaf_occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphFan.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphFan.vacated' depends on axioms: [propext]
+'VWCGraphFan.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphFan.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphFan.low_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCGraphFiberData.lean ===
+
+=== VWCGraphPacking.lean ===
+'VWCGraphPacking.pack_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphPacking.replacement_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphPacking.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCArithmetic.lean ===
+true
+'VWCArithmetic.checkAll_verified' does not depend on any axioms
+'VWCArithmetic.row_counts' does not depend on any axioms
+'VWCArithmetic.checkLC_verified' does not depend on any axioms
+'VWCArithmetic.checkU_verified' does not depend on any axioms
+'VWCArithmetic.lc_35_17' does not depend on any axioms
+'VWCArithmetic.lc_35_18' does not depend on any axioms
+'VWCArithmetic.u_37_22' does not depend on any axioms
+'VWCArithmetic.lc_base' depends on axioms: [propext, Quot.sound]
+'VWCArithmetic.u_base' depends on axioms: [propext, Quot.sound]
+'VWCArithmetic.lc_arithmetic_through_35' depends on axioms: [propext, Quot.sound]
+'VWCArithmetic.u_arithmetic_through_37' depends on axioms: [propext, Quot.sound]
+
+=== VWCCoefficients.lean ===
+'VWCCoefficients.square_bound' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.strict_of_line' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.no_rebound_of_line' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.base_of_totals' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.base_strict' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.clear_strict' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.clear_endpoints' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.strict_rank' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.no_rebound_rank' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.peak_of_no_rebound' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.rank_of_charge' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.exceptional_scales' does not depend on any axioms
+'VWCCoefficients.line_A_of_loss' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.line_B_of_loss' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.extra_of_charge' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.strict_of_charge' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.no_rebound_of_charge' depends on axioms: [propext, Quot.sound]
+'VWCCoefficients.nat_peak_of_no_rebound' depends on axioms: [propext, Quot.sound]
+
+=== VWCGraphFinal.lean ===
+'VWCGraphFinal.base_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphFinal.strict_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphFinal.no_rebound_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCLeafShape.lean ===
+'VWCLeafShape.leaf_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCQuotientFan.lean ===
+'VWCQuotientFan.detect_fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCQuotientConnectivity.lean ===
+'VWCQuotientConnectivity.contract_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCQuotientConnectivity.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCQuotientConnectivity.has_neighbor' depends on axioms: [propext, Quot.sound]
+
+=== VWCStructuralA.lean ===
+'VWCStructuralA.edge_weight' depends on axioms: [propext, Quot.sound]
+'VWCStructuralA.singles_bound' depends on axioms: [propext, Quot.sound]
+'VWCStructuralA.three_cases' depends on axioms: [propext, Quot.sound]
+'VWCStructuralA.selector_budget' depends on axioms: [propext, Quot.sound]
+'VWCStructuralA.caseA' depends on axioms: [propext, Quot.sound]
+
+=== VWCUniformChoices.lean ===
+'VWCUniformChoices.selectors_legal' depends on axioms: [propext, Quot.sound]
+'VWCUniformChoices.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCStructuralSelectors.lean ===
+'VWCStructuralSelectors.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCStructuralSelectors.paired_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCStructuralSelectors.single_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCStructuralGraph.lean ===
+'VWCStructuralGraph.oriented' depends on axioms: [propext, Quot.sound]
+'VWCStructuralGraph.double_edge' depends on axioms: [propext, Quot.sound]
+'VWCStructuralGraph.graph_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCStructuralGraph.graph_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCStructuralExtra.lean ===
+'VWCStructuralGraph.swap_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCStructuralGraph.extra_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCStrongConnected.lean ===
+'VWCStrongConnected.strict_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCStrongConnected.unimodal_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCGraphRich.lean ===
+'VWCGraphRich.fan_of_shape' depends on axioms: [propext, Quot.sound]
+'VWCGraphRich.extra_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphRich.rich_of_encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCStructuralFiber.lean ===
+'VWCStructuralFiber.Frame.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCStructuralFiber.Frame.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCStructuralFiber.Frame.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCStructuralFan.lean ===
+'VWCStructuralFan.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCGraphComplete.lean ===
+'VWCGraphComplete.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphComplete.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCComponentCut.lean ===
+'VWCComponentCut.disconnected_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCComponentCut.pair_cut' depends on axioms: [propext]
+
+=== VWCConvolution.lean ===
+'VWCConvolution.edge_mode' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.edge_unimodal' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.edge_strictLC' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.edges_unimodal' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.edges_strictLC' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.dot_strict' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.conv_supported' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.conv_strictLC' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.unimodal_of_noRebound' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.conv_unimodal' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.conv_edge' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.strictLC_cast' depends on axioms: [propext, Quot.sound]
+'VWCConvolution.unimodal_cast' depends on axioms: [propext, Quot.sound]
+
+=== VWCConvolutionGraph.lean ===
+'VWCConvolutionGraph.coeff_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionGraph.coeff_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionGraph.coeff_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionGraph.coeff_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionGraph.well_split' depends on axioms: [propext, Quot.sound]
+'VWCConvolutionGraph.split_strictLC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionGraph.restore_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionGraph.remove_isolated_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCConvolutionTransport.lean ===
+'VWCConvolutionTransport.local_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionTransport.induced_coeff' depends on axioms: [propext, Quot.sound]
+'VWCConvolutionTransport.induced_well' depends on axioms: [propext, Quot.sound]
+'VWCConvolutionTransport.cut_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionTransport.local_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionTransport.all_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCConnectedInterface.lean ===
+'VWCConnectedInterface.connected_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCConvolutionSplit.lean ===
+'VWCConvolutionSplit.split_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionSplit.disconnected_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionSplit.strict_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionSplit.disconnected_unimodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionSplit.all_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCMatePairs.lean ===
+'VWCMatePairs.pairList_nodup' depends on axioms: [propext, Quot.sound]
+'VWCMatePairs.face_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCMatePairs.double_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCConclusion.lean ===
+'VWCConclusion.matched_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConclusion.mate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCBerge.lean ===
+'VWCBerge.hall_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCBerge.independent_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCClassification.lean ===
+'VWCClassification.lower_orders' depends on axioms: [propext, Quot.sound]
+'VWCClassification.order_even' depends on axioms: [propext, Quot.sound]
+'VWCClassification.Hall_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCGraphHallBase.lean ===
+
+=== VWCGraphHall.lean ===
+'VWCGraphHall.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphHall.face_exactly_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCGraphHall.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCConvolutionHall.lean ===
+'VWCConvolutionHall.coeff_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionHall.matching_from_vwc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionHall.vwc_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionHall.counterexample_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionHall.rank_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCExample.lean ===
+'VWCExample.coeffs' depends on axioms: [propext]
+'VWCExample.extensions' depends on axioms: [propext]
+
+=== VWCMateBase.lean ===
+'VWCMateBase.from_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== VWCStructuralSharp.lean ===
+'VWCStructuralSharp.well' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCStructuralSharp.exact_two' depends on axioms: [propext]
+'VWCStructuralSharp.sharp' depends on axioms: [propext]
+'VWCStructuralSharp.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CLEAN_BUILD_OK: 57 Lean modules.
+
+=== Audit.lean (--trust=0) ===
+'VWCConvolutionHall.vwc_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionHall.rank_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VWCConvolutionHall.counterexample_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_OK: 4 endpoints checked. Only standard Lean axioms reported.

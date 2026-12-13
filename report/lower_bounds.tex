@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=0.91in,bottom=0.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{182D38}
+\definecolor{green}{HTML}{126958}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,
+  pdftitle={Lower bounds of 72 and 76 vertices for very well-covered counterexamples},
+  pdfauthor={VWC Research}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 0.8pt}
+\linespread{1.06}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{green}\textsf{VWC RESEARCH\quad / \quad INDEPENDENCE POLYNOMIALS}}
+\rhead{\small\color{ink}1.1.0 \enspace$\cdot$\enspace 14 December 2026}
+\lfoot{\small\color{ink}\textsf{Lower bounds on the order of a counterexample}}
+\rfoot{\small\color{green}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\heading}[2]{\pdfbookmark[1]{#2}{page#1}{\LARGE\bfseries\color{ink}#1\quad #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\bfseries\color{green}#1\par}\nopagebreak}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\repo}[2]{\href{https://github.com/ingijy/vwc-research/blob/v1.1.0/#1}{#2}}
+\begin{document}
+\pdfbookmark[1]{1 The bounds and matching}{page1}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}Lower bounds of 72 and 76 vertices for\\ very well-covered counterexamples\par}
+\vspace{2pt}
+{\color{green}\textsf{Addendum to VWC Research 1.0.1 \enspace $\cdot$ \enspace AI-generated research with a Lean 4 proof}\par}
+
+A finite simple graph is \emph{very well-covered} (VWC) if it has no isolated vertices and every inclusion-maximal independent set contains exactly half the vertices. Write $2m$ for its order and $s_k$ for the number of independent sets of size $k$. The independence polynomial is $\sum_{k=0}^m s_k x^k$. All these coefficients are positive, since subsets of a maximal independent set realize every size.
+
+\sub{1\quad How small can a counterexample be?}
+\textbf{Theorem.} For every VWC graph with $m\le35$, one has $s_k^2>s_{k-1}s_{k+1}$ at each $1\le k<m$. For $m\le37$, there is a $p$ with $s_0\le\cdots\le s_p\ge\cdots\ge s_m$. Ties are allowed. Neither conclusion requires connectivity or bipartiteness.
+
+A maximal independent set exists, so the order is even. In particular a violation of ordinary log-concavity, $s_k^2<s_{k-1}s_{k+1}$, requires at least 72 vertices. Failure of unimodality requires at least 76. Combining these with the unchanged constructions of [1] gives the following intervals for the smallest orders in McBee's question [2].
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Property violated & Previous interval [1] & This work & Witness rank\\ \midrule
+Log-concavity & $[68,1366]$ & $\mathbf{[72,1366]}$ & $324$\\
+Unimodality & $[72,1390]$ & $\mathbf{[76,1390]}$ & $369$\\\bottomrule
+\end{tabular}
+\end{center}
+The witnesses are connected and bipartite. The same intervals therefore hold within that subclass. Neither lower endpoint is known from this argument to be attainable.
+
+\sub{Why the graph has a perfect matching}
+For every independent $X$, its open neighborhood satisfies $|N(X)|\ge |X|$. Induct on $|X|$, with the empty case immediate. Pick $x\in X$, extend a neighbor of $x$ to a maximal independent set $J$, and put $K=X\cap J$. Since $x\notin J$, induction applies to $K$. Also $N(K)$ misses $J$. Replacing $J\cap N(X)$ in $J$ by $X\setminus J$ gives an independent set of size at most $|J|=m$. Hence
+\[
+ |N(X)|\ge |N(K)|+|J\cap N(X)|\ge |K|+|X\setminus J|=|X|.
+\]
+Apply Hall's theorem between a maximal independent set and its complement. Both sides have size $m$ and the displayed estimate gives Hall's condition. Fix such a matching. Each maximal independent set meets each pair exactly once.
+
+\newpage
+\heading{2}{An exchange between independent sets}
+First consider a connected graph with $m\ge2$. For each matching pair $i$ choose once and for all a different pair $j(i)$ joined to it by at least one edge. This is possible by connectivity. Fix $1\le k<m$, put $r=k-1$, and sample an independent $r$-set $S$ uniformly. Exactly $q=m-r\ge2$ pairs are unoccupied.
+
+A vertex is \emph{available} if it can be added to $S$. Every unoccupied pair offers at least one vertex, by extending $S$ to a maximal independent set. Let $u$ count the pairs offering both endpoints, $v=q-u$ those offering one, and $D=q+u=2q-v$ the total number of available vertices. Let $A$ count nonmatching edges between available vertices. Define
+\[
+ L=uv+2A,\qquad M=r+2q-2.
+\]
+The main estimate is
+\[
+ (2q-2)\E u\ \le\ M\,\E L. \tag{1}
+\]
+
+\sub{Forward and reverse moves}
+Among the $u$ pairs, call $i$ bad if $j(i)$ is unoccupied and good otherwise. Let $b$ be the number of bad pairs. For each good pair let $a_i$ count incidences at its endpoints of the $A$ edges, and set $a=\sum_{i\ {\rm good}}a_i$.
+
+For a good $i$, remove the selected vertex of $j(i)$ and insert an available vertex $z$ outside $i$ adjacent to neither endpoint of $i$. There are at least $D-2-a_i$ choices. In the resulting $S'$, both endpoints of $i$ remain available and $j(i)$ is empty. Thus $i$ is bad in $S'$.
+
+Keep $i$ as a label. For fixed $(S',i)$ there are at most $r$ preimages. Choose $z\in S'$ to remove. Of the two vertices of $j(i)$ at most one is compatible with both endpoints of $i$, since $i$ and $j(i)$ are joined. Only that vertex can have been selected in $S$. Summing the counts and substituting $D=2q-v$ gives
+\begin{align*}
+ \E[(u-b)(D-2)]&\le r\E b+\E a,\\
+ (2q-2)\E u&\le \E[uv+(M-v)b+a]. \tag{2}
+\end{align*}
+
+\sub{Counting the incidences only once}
+If $v\ge1$, then $b\le u\le uv$ and $a\le2A$. Since $0\le M-v\le M-1$, the integrand in (2) is at most $Muv+2A\le ML$.
+
+If $v=0$, all unoccupied pairs offer both endpoints. Each bad pair gives at least one incident available nonmatching edge to its chosen neighbor. Its incidence is disjoint from the good-pair incidences counted by $a$. Thus $b+a\le2A$, even when two bad pairs use opposite ends of one edge. Consequently $Mb+a\le 2MA$. This proves (1).
+
+\newpage
+\heading{3}{From extension counts to coefficients}
+Let $C$ count ordered pairs of distinct vertices that can be added together to $S$. Removing one or two vertices in order from a larger independent set gives
+\[
+ \mu=\E D=\frac{k s_k}{s_{k-1}},\qquad
+ \E C=\frac{k(k+1)s_{k+1}}{s_{k-1}}.
+\]
+The available vertices induce $u$ matching edges and $A$ other edges. Removing both orders of each edge yields
+\[
+ C=D(D-1)-2u-2A=(q-1)(3D-2q)-L.
+\]
+Substitute $\E u=\mu-q$ in (1) and take expectations to obtain
+\[
+ \E C\ \le\ (q-1)(3\mu-2q)-\frac{2(q-1)}{M}(\mu-q). \tag{3}
+\]
+\sub{Strict log-concavity}
+For any bound $\E C\le c\mu-d$ with $d>0$, the square $(c\mu-2d)^2\ge0$ gives
+\[
+ \frac{s_{k-1}s_{k+1}}{s_k^2}
+ =\frac{k}{k+1}\frac{\E C}{\mu^2}
+ \le\frac{k}{k+1}\frac{c^2}{4d}.
+\]
+In (3), $c=(q-1)(3-2/M)$ and $d=q(q-1)(2-2/M)>0$. The right side is less than one precisely when $B_{m,k}>0$, where
+\[
+ B_{m,k}=8q(k+1)M(M-1)-k(q-1)(3M-2)^2.
+\]
+For $2\le m\le34$ the 561 internal pairs $(m,k)$ give minimum 48. At $m=35$ only $k=17,18$ fail the test, with values $-1224,-306$.
+
+\sub{Unimodality including plateaus}
+If $s_k\le s_{k-1}$ then $q\le\mu\le k$. Showing $\E C\le(k+1)\mu$ prevents a rise at the next index. Subtract $(k+1)\mu$ from the right side of (3). The resulting affine expression is negative at $\mu=q$ and at $\mu=k$ equals $-U_{m,k}/M$, where
+\[
+ U_{m,k}=M\{6k^2-(7m+1)k+2m(m+1)\}+2(q-1)(k-q).
+\]
+For $2\le m\le36$ the 306 internal pairs with $q\le k$ all give $U_{m,k}\ge0$. The only zero occurs at $(36,21)$. At $m=37$ only $k=22$ fails, with $U_{37,22}=-24$. Thus, through $m=37$, any weak descent propagates to the next rank except possibly when $(m,k)=(37,22)$.
+
+{\small\color{green}Exact checks\quad \repo{lean/VWCArithmetic.lean}{VWCArithmetic.lean} enumerates the ranges with kernel reduction. The separate \repo{src/check_vwc_bounds.py}{Python check} evaluates the same integer expressions and rational endpoints.}
+
+
+\newpage
+\heading{4}{Two possibilities for the matching pairs}
+It remains to check $(m,k)=(35,17),(35,18),(37,22)$ for connected graphs. Contract each matching pair to a vertex and retain a single edge for each adjacency between pairs. Call the resulting simple graph $W$. It is connected and has more than two vertices, so adjacent vertices cannot both have degree one.
+
+\sub{Case A\quad Each vertex of $W$ has at most three leaf neighbors}
+Choose each $j(i)$ independently and uniformly among the neighbors of $i$ in $W$, without using $S$. Apply (2) to each fixed choice, then average. In the following pointwise estimates, $b$ and $a$ stand for these averages with $S$ fixed. In particular $a\le2A$.
+
+\textbf{If $v=0$,} each edge $ij$ of $W$ between unoccupied pairs contributes $1/\deg_W(i)+1/\deg_W(j)\le3/2$ to $b$. At least one available nonmatching edge lies above it. Thus $b\le3A/2$ and $Mb+a\le(3M/4+1)L$.
+
+\textbf{If $v=1$,} the unique pair with a single available endpoint contributes at most $(u+3)/2$ as a target. At most three of the $u$ potential sources are adjacent leaves, each contributing at most one. Each remaining source contributes at most $1/2$. Edges between pairs offering two endpoints contribute at most $3A/2$ as before. As $u=q-1$,
+\[
+ uv+(M-v)b+a
+ \le \left(1+\frac{(M-1)(q+2)}{2(q-1)}\right)u
+      +\left(\frac{3M}{4}+1\right)2A .
+\]
+\textbf{If $v\ge2$,} use $b\le u$ to obtain $uv+(M-v)b+a\le Mu+2A\le ML/2$. Consequently (1) and (3) hold with $M$ in the correction replaced by
+\[
+ W_*=\max\left\{\frac{3M}{4}+1,\ 1+\frac{(M-1)(q+2)}{2(q-1)},\ \frac M2\right\}.
+\]
+\sub{Case B\quad One vertex of $W$ has at least four leaf neighbors}
+Fix that central pair $j$ and four of its leaf pairs. No vertex can see both ends of a matching edge. Also, distinct outside vertices seeing opposite ends of a matching edge must be adjacent. Otherwise an independent set blocking both ends would extend to a maximal one missing that pair. These are the matching properties of [3].
+
+Different leaf pairs are nonadjacent. All their edges to the center therefore reach the same endpoint $c$ of $j$, exactly one edge per leaf pair. Its mate $c'$ has no outside neighbor. Indeed, any such neighbor would have to see the neighbor of $c$ in a different leaf pair, contradicting the degree-one condition in $W$.
+
+\newpage
+\heading{5}{The four leaves and the three missing ranks}
+Fix the selection outside the five pairs and let $z$ be the number of selected vertices inside. At most $\binom4{z-1}$ patterns contain $c$ since selecting it leaves one choice in each leaf pair. If $c$ is absent, then $c'$ and all leaf endpoints are free of outside restrictions. For $1\le z\le5$ the number of such patterns is
+\[
+ 2^{z-1}\binom4{z-1}+2^z\binom4z .
+\]
+Its ratio to the upper bound for patterns containing $c$ is respectively $9,8,28/3,12,16$. For $z=0$ the center is absent. Summing over the fixed data yields $\Prob(c\in S)\le1/9$.
+
+\sub{Exchanging a leaf endpoint}
+When $u=0$ and $c\notin S$, all four leaf pairs must be occupied. Move the selected vertex of one such pair to any available endpoint of an originally unoccupied pair other than $j$. This gives at least $4(q-1)$ moves. The freed leaf pair offers both endpoints. Only $j$ among the other unoccupied pairs can gain an available endpoint, since the removed vertex has no other outside neighbor. The new count $u'$ thus satisfies $1\le u'\le2$.
+
+Each target has at most $2ru'$ inverse moves. Choose a vertex to remove, one of the $u'$ pairs to refill and one of its two endpoints. At each target $L'\ge(q-2)u'$. Double counting the moves gives, for $H=2(q-1)(q-2)/r$,
+\[
+ \E L\ge H\Prob(u=0,\ c\notin S).
+\]
+For $1\le u\le q$ we have $u+u(q-u)\ge q$, so $\Prob(u>0)\le(\E u+\E L)/q$. Subtracting this and $1/9$ from one, and solving for $\E L$, gives
+\[
+ \E L\ge d_B(17q/9-\mu),\qquad d_B=\frac H{H+q}.
+\]
+\sub{Exact comparisons}
+In Case A use (3) with $W_*$. In Case B use $\E C\le[3(q-1)+d_B]\mu-[2q(q-1)+17qd_B/9]$. Apply the square estimate of page 3 in rows one and two. In row three the affine difference from $(k+1)\mu$ has positive slope in both cases, so its maximum is at $\mu=k$.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}\toprule
+$(m,k)$ & Quantity bounded & Case A & Case B\\ \midrule
+$(35,17)$ & $s_{16}s_{18}/s_{17}^2$ & $59177/59280$ & $296036793/297016664$\\
+$(35,18)$ & $s_{17}s_{19}/s_{18}^2$ & $214369/214776$ & $15000129/15051800$\\
+$(37,22)$ & $\E C-23\mu$ when $\mu\le22$ & $-92/157$ & $-46/81$\\ \bottomrule
+\end{tabular}
+\end{center}
+The first two rows are strictly below one. The last is strictly negative, ruling out a rebound. This completes the connected case. For $m=1$ the sequence is simply $(1,2)$.
+
+\newpage
+\heading{6}{Components and verification}
+Each connected component is VWC. Matching edges stay inside their components. Extend any maximal independent set in one component by maximal independent sets in the others. The union meets every matching edge once, so the original choice has half its component's vertices. Independent choices multiply the polynomials, giving convolution of their coefficients.
+
+\sub{Why disconnected graphs satisfy the same bounds}
+Two positive strictly log-concave sequences on integer intervals starting at zero have a strictly log-concave convolution. Extend both by zero. Their upper triangular Toeplitz matrices $(a_{j-i})$ and $(b_{j-i})$ have nonnegative minors of order two by decreasing adjacent ratios and contiguous support. Their product is the matrix of the convolution. For the minor on rows $0,1$ and columns $k,k+1$, apply Cauchy--Binet to the finite truncation through $k+1$. Choose intermediate columns $\ell,\ell+1$ with $\ell$ in the first support and $k-\ell$ in the second. Both corresponding minors are positive, including at the support endpoints by zero extension. The sum is positive.
+
+This proves strict log-concavity through $m=35$. For $m\le37$ in a disconnected graph, either all components have at most 35 pairs, giving unimodality by decreasing ratios, or the only larger component has 36 pairs and the rest is a single edge. Multiplication by $1+2x$ preserves unimodality. Indeed, if the old sequence has a peak at $p$, the new differences
+\[
+ (a_i-a_{i-1})+2(a_{i-1}-a_{i-2})
+\]
+are nonnegative through $p$ and nonpositive from $p+2$ onward. Only the sign at $p+1$ is undetermined. The empty graph has polynomial $1$. This proves the theorem.
+
+\sub{What the checks establish}
+\repo{lean/VWCConvolutionHall.lean}{\code{VWCConvolutionHall.counterexample\_bounds}} proves the two lower bounds from the VWC definition. \repo{lean/Audit.lean}{\code{Audit.thresholds}} restates the hypotheses and failures using explicit vertex lists, adjacency and rank counts. Run \code{python3 -B verify.py -{}-lean} with Lean 4.19.0. The general proof uses Lean's standard library. The explicit witnesses are checked separately by exact integer computations.
+
+AI performed the research, formalization and writing. No human peer review is recorded. \href{https://aiproofwatch.com/updates/how-small-can-a-very-well-covered-counterexample-be-coefficient-bounds-9a8d1551}{AI Proof Watch} reports reproducing both graphs' coefficients from [1]. That check covers the two earlier witnesses only.
+
+\sub{References}
+{\small
+[1] VWC Research. \href{https://github.com/ingijy/vwc-research/releases/tag/v1.0.1}{\emph{How small can a very well-covered counterexample be?}} Version 1.0.1, 7 December 2026. See the two edge lists and the manuscript, pp.\ 3--4.\par
+[2] J.\ McBee. \href{https://hexagonmath.org/pdf/2611.01250v1}{\emph{Smaller, Bipartite, and Lean 4-Verified Counterexamples to the Levit--Mandrescu Conjectures for Very Well-Covered Graphs}}. Hexagon 2611.01250v1, 2026, \S3.1.\par
+[3] O.\ Favaron. \href{https://doi.org/10.1016/0012-365X(82)90215-1}{\emph{Very well covered graphs}}. Discrete Mathematics 42 (1982), 177--187. See also \href{https://doi.org/10.1007/s10801-025-01495-3}{Brennan and Morey, Theorem 2.3} for the matching characterization.\par}
+\end{document}

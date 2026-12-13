@@ -1,0 +1,7 @@
+Arithmetic: 561 LC ranks, 306 U ranks (k >= q); minima (48, 2, 1) and (0, 36, 21).
+Extended exceptional rank m=35, k=17: 59177/59280 296036793/297016664
+Extended exceptional rank m=35, k=18: 214369/214776 15000129/15051800
+Extended exceptional rank m=37, k=22: -92/157 -46/81
+4 vertices: 7 labeled fixed-matching P graphs, 6 without a K2 component checked.
+6 vertices: 103 labeled fixed-matching P graphs, 84 without a K2 component checked.
+8 vertices: 3129 labeled fixed-matching P graphs, 2756 without a K2 component checked.

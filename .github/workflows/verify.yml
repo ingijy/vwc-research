@@ -1,0 +1,32 @@
+name: Verify graph certificates and Lean theorems
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean 4.19.0 distribution
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          file=lean-4.19.0-linux.tar.zst
+          curl --fail --location --silent --show-error --retry 3 -o "$file" \
+            "https://github.com/leanprover/lean4/releases/download/v4.19.0/$file"
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $file" | sha256sum -c -
+          tar --zstd -xf "$file"
+          echo "LEAN=$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" >> "$GITHUB_ENV"
+      - name: Recount graphs, verify arithmetic and check the formal proof
+        run: python3 -B verify.py --lean
+      - name: Run regression tests
+        run: python3 -B -m unittest discover -s tests -v
